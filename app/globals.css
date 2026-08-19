@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-size: 14px;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-line rounded-full;
+  }
+}
+
+@layer components {
+  /* horizontal bar-list rows used across analytics */
+  .barlist-row {
+    @apply grid items-center gap-3;
+    grid-template-columns: 150px 1fr 54px;
+  }
+  .barlist-track {
+    @apply h-[9px] bg-linesoft rounded-full overflow-hidden;
+  }
+  .barlist-fill {
+    @apply h-full rounded-full;
+  }
+
+  /* vertical mini bar chart columns */
+  .hbar-col {
+    @apply flex-1 flex flex-col items-center justify-end gap-2 h-full;
+  }
+  .hbar {
+    @apply w-full max-w-[34px] rounded-t-md rounded-b-[3px];
+    background: linear-gradient(180deg, #123c7d, #0b3067);
+  }
+
+  .kv-row {
+    @apply flex justify-between gap-3 py-1.5 text-[12.5px] border-b border-dashed border-linesoft last:border-none;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[11.5px] font-bold;
+  }
+  .pill::before {
+    content: "";
+    @apply w-1.5 h-1.5 rounded-full;
+    background: currentColor;
+  }
+}
